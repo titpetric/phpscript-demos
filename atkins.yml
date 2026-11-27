@@ -3,7 +3,6 @@
 vars:
   demos:
     all: [dbadmin, example]
-    venom: [dbadmin, example]
 
 tasks:
   setup:
@@ -18,6 +17,11 @@ tasks:
     cmds:
       - task: test:demos
 
+  ci:daily:
+    desc: "The demo suites a push cannot: the venom runs against the compose stack"
+    cmds:
+      - task: test:demos
+
   composer:install:
     desc: "Install each demo's composer dependencies"
     passthru: true
@@ -27,22 +31,29 @@ tasks:
         run: composer install --no-interaction
 
   test:demos:
-    desc: "Run the demo venom suites against the compose stack"
+    desc: "Run both demo venom suites against the compose stack"
     cmds:
       - task: composer:install
       - task: compose:up
       - task: compose:down
         deferred: true
-      - task: test:demos:venom
+      - task: test:dbadmin
+      - task: test:example
       - task: gen:coverage:dbadmin
 
-  test:demos:venom:
-    desc: "Run each demo's venom suite from its tests directory"
+  test:dbadmin:
+    desc: "Run the dbadmin venom suite against the compose stack"
     passthru: true
+    dir: dbadmin/tests
     cmds:
-      - for: demo in demos.venom
-        dir: ${{ demo }}/tests
-        run: atkins --final test
+      - atkins --final test
+
+  test:example:
+    desc: "Run the example venom suite against the compose stack"
+    passthru: true
+    dir: example/tests
+    cmds:
+      - atkins --final test
 
   gen:
     desc: "Regenerate the coverage documents"
