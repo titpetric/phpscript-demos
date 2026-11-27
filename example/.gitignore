@@ -1,0 +1,5 @@
+*.db*
+templates/cache/
+venom*.log
+/.claude
+/vendor/

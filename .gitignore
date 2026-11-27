@@ -1,0 +1,12 @@
+# Coverage profiles the venom suite reads off the running service, and the
+# generated documents that summarise them.
+/cover/*
+!/cover/.gitkeep
+/docs/coverage/*.md
+
+# venom's scratch state and per-run logs.
+.venom*
+venom*.log
+
+# Local agent state.
+/.claude

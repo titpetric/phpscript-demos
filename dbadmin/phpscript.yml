@@ -1,0 +1,6 @@
+# The SQLite connection the demo reads and the routes its controllers declare.
+routes:
+  enabled: true
+
+env:
+  - "PLATFORM_DB_DBADMIN=sqlite://dbadmin.db"
