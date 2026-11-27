@@ -1,0 +1,3 @@
+# The compose service listens on the fixed port the venom suite resolves.
+server:
+  addr: ":8080"

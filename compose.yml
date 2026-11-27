@@ -7,7 +7,9 @@ include:
 services:
   dbadmin:
     image: titpetric/phpscript:latest
-    command: ["-f", "phpscript.yml", "--cover", "--coverfile", "cover/dbadmin.{time}.cov", "server"]
+    environment:
+      PLATFORM_DB_DBADMIN: sqlite://dbadmin.db
+    command: ["-f", "phpscript.compose.yml", "--cover", "--coverfile", "cover/dbadmin.{time}.cov", "server"]
     networks:
       - projects-ingress
       - default
@@ -25,7 +27,9 @@ services:
 
   example:
     image: titpetric/phpscript:latest
-    command: ["-f", "phpscript.yml", "server", "."]
+    environment:
+      PLATFORM_DB_BOOKMARKS: sqlite://bookmarks.db
+    command: ["-f", "phpscript.compose.yml", "server", "."]
     networks:
       - projects-ingress
     labels:

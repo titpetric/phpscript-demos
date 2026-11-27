@@ -1,5 +1,9 @@
+# The SQLite connection and the routes. A local run takes a free port.
 routes:
   enabled: true
+
+server:
+  addr: ":0"
 
 env:
   - "PLATFORM_DB_BOOKMARKS=sqlite://bookmarks.db"
